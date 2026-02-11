@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>petpr</title>
+    <link rel="icon" type="image/png" href="icon.png">
+</head>
+<body>
+  <div id="auth-overlay" class="auth-overlay">
+    <div class="auth-card">
+        <h2 id="auth-title" data-key="auth-login">Login</h2>
+        <input type="text" id="username" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+        <button id="auth-btn" data-key="auth-submit">Enter</button>
+        <p id="auth-switch" class="auth-switch" data-key="auth-switch">Don't have an account? Register</p>
+    </div>
+</div>
+    <nav class="navbar">
+  <div class="nav-section nav-left">
+    <img src="img/cat.png" alt="Logo" id="logo-img" class="logo">
+    <div class="theme-toggle">
+      <input type="checkbox" id="theme-checkbox">
+      <label for="theme-checkbox" class="theme-label">
+        <span class="theme-ball"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="nav-section nav-center">
+    <ul class="nav-links">
+      <li><a href="#tasks" data-key="nav-tasks">Tasks</a></li>
+      <li><a href="#pomodoro" data-key="nav-pomodoro">Pomodoro</a></li>
+      <li><a href="#notes" data-key="nav-notes">Notes</a></li>
+      <button id="logout-btn" class="logout-btn" title="Logout">
+    <i class="fas fa-sign-out-alt"></i> Exit
+</button>
+    </ul>
+  </div>
+
+  <div class="nav-section nav-right">
+    <button id="lang-btn" class="lang-btn">EN</button>
+  </div>
+</nav>
+<main class="container">
+  <section id="tasks-section" class="module">
+    <div class="todo-header">
+      <h2 data-key="tasks-title">My Tasks</h2>
+      <div class="input-group">
+        <input type="text" id="todo-input" placeholder="What needs to be done?" data-key="input-placeholder">
+        <button id="add-task-btn">+</button>
+      </div>
+    </div>
+    <ul id="todo-list">
+      </ul>
+  </section>
+
+<section id="pomodoro-section" class="module" style="display: none;">
+        <h2 data-key="pomodoro-title">Pomodoro Timer</h2>
+        <div class="pomodoro-container">
+            <div class="timer-settings">
+                <div class="setting-item">
+                    <label data-key="work-label">Work:</label>
+                    <input type="text" id="work-input" value="25:00">
+                </div>
+                <div class="setting-item">
+                    <label data-key="break-label">Break:</label>
+                    <input type="text" id="break-input" value="05:00">
+                </div>
+            </div>
+            <div id="timer-mode" data-key="mode-work">Work Time</div>
+            <div class="timer-display">
+                <span id="minutes">25</span>:<span id="seconds">00</span>
+            </div>
+            <div class="timer-controls">
+                <button id="start-btn" class="timer-btn" data-key="start-btn">Start</button>
+                <button id="work-btn" class="timer-btn btn-work" data-key="work-btn">Start Work</button>
+                <button id="break-btn" class="timer-btn btn-secondary" data-key="break-btn">Start Break</button>
+                <button id="reset-btn" class="timer-btn" data-key="reset-btn">Reset</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="notes-section" class="module" style="display: none;">
+        <div class="notes-header">
+            <h2 data-key="notes-title">Quick Notes</h2>
+            <button id="add-note-btn" class="add-btn">+</button>
+        </div>
+        <div id="notes-list" class="notes-grid"></div>
+    </section>
+
+</main> <script type="module" src="script.js"></script>
+</body>
+</html>
